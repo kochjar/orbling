@@ -1,0 +1,1287 @@
+.orbling {
+  --gloss: 0.56;
+  --halo: color-mix(in srgb, var(--blue) 26%, transparent);
+  --halo-blur: 0.022em;
+  --ease: cubic-bezier(0.45, 0, 0.25, 1);
+  --in: cubic-bezier(0.16, 1, 0.3, 1);
+  --out: cubic-bezier(0.7, 0, 0.84, 0);
+  --d: 60s;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  isolation: isolate;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: middle;
+}
+.orbling[data-small] {
+  --halo-blur: 0.014em;
+}
+.orbling[data-act="spin"] {
+  --d: 1.4s;
+}
+.orbling[data-act="ponder"] {
+  --d: 4.8s;
+}
+.orbling[data-act="gear"] {
+  --d: 4s;
+}
+.orbling[data-act="tick"] {
+  --d: 1.6s;
+}
+.orbling[data-act="read"] {
+  --d: 3.6s;
+}
+.orbling[data-act="dots"] {
+  --d: 4.6s;
+}
+.orbling:is([data-act="wonder"], [data-act="stamp"], [data-act="down"]) {
+  --d: 4.2s;
+}
+.orbling[data-act="surprise"] {
+  --d: 2.6s;
+}
+.orbling[data-act="sleep"] {
+  --d: 5.6s;
+}
+.orbling[data-act="shake"] {
+  --d: 2.4s;
+}
+
+.orbling-clock {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: orbling-clock var(--d) linear infinite;
+}
+.orbling-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  max-width: none;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.orbling-body {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.orbling-mask {
+  position: absolute;
+  inset: -12.5%;
+}
+.orbling-ball {
+  position: absolute;
+  inset: 10%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  container-type: size;
+  background: radial-gradient(circle at 34% 28%, var(--ground-light), var(--ball) 45%, var(--ground-dark) 100%);
+  box-shadow: 0 0 var(--halo-blur) 0.0075em var(--halo);
+}
+.orbling-heat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: calc(0.84 - var(--turn, 0) * 0.24);
+}
+.orbling[data-small] .orbling-heat {
+  opacity: calc(0.6 - var(--turn, 0) * 0.3);
+}
+.orbling-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 32% 22%,
+    rgb(255 255 255 / var(--gloss)),
+    rgb(255 255 255 / calc(var(--gloss) * 0.16)) 30%,
+    transparent 46%
+  );
+  box-shadow:
+    inset 0 -8cqw 16cqw var(--underside),
+    inset 0 2cqw 4cqw rgb(255 255 255 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.orbling-eyes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.orbling-eyes i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10cqw;
+  height: 19cqw;
+  border-radius: 9999px;
+  background-color: var(--eye);
+}
+.orbling-spots i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78cqw;
+  height: 150cqw;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    rgb(222 236 255 / 0.46),
+    rgb(214 231 255 / 0.27) 38%,
+    rgb(206 226 255 / 0.08) 72%,
+    rgb(226 239 255 / 0)
+  );
+}
+.orbling-dots {
+  position: absolute;
+  inset: -0.25em;
+  z-index: 1;
+  width: 1.5em;
+  height: 1.5em;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--dot-low);
+}
+
+.orbling-tone,
+.orbling-aura {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.orbling-tone {
+  background: radial-gradient(
+    circle 1em at 50% 8%,
+    rgb(var(--soft) / 0) 50%,
+    rgb(var(--soft) / 0.32) 67%,
+    rgb(var(--tone) / 0.74) 82%,
+    rgb(var(--tone)) 94%
+  );
+}
+.orbling-aura {
+  inset: 0.05em;
+  box-shadow: 0 0 0.2em 0.02em rgb(var(--tone) / 0.6);
+}
+.orbling[data-act="shake"] {
+  --tone: 255 74 84;
+  --soft: 255 128 160;
+  --pulse: 1.2s;
+  --peak: 0.6;
+}
+.orbling[data-act="wonder"] {
+  --tone: 255 186 140;
+  --soft: 255 196 214;
+  --pulse: 2.1s;
+  --peak: 0.84;
+}
+.orbling[data-act="sleep"] {
+  --tone: 255 186 140;
+  --soft: 255 196 214;
+  --pulse: 2.8s;
+  --peak: 0.84;
+}
+.orbling:is([data-act="shake"], [data-act="wonder"], [data-act="sleep"]) :is(.orbling-tone, .orbling-aura) {
+  animation: orbling-pulse var(--pulse) ease-in-out infinite;
+}
+
+.orbling-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orbling-fx > * {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  overflow: visible;
+}
+.orbling-moon {
+  inset: 0;
+  margin: auto;
+  width: 0.17em;
+  height: 0.17em;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--dot-top), var(--dot-low));
+}
+.orbling[data-act="ponder"] .orbling-moon {
+  opacity: 1;
+  animation:
+    orbling-orbit 1.4s linear infinite,
+    orbling-moon var(--d) var(--in) infinite both;
+}
+
+.orbling-q-hook {
+  fill: none;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.orbling-q-dot {
+  fill: var(--blue-deep);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.orbling[data-act="wonder"] .orbling-q {
+  left: 0.84em;
+  top: -0.6em;
+  width: 0.52em;
+  height: 0.72em;
+  rotate: 10deg;
+  opacity: 1;
+}
+.orbling[data-act="wonder"] .orbling-q-hook {
+  animation: orbling-draw var(--d) infinite both;
+}
+.orbling[data-act="wonder"] .orbling-q-dot {
+  animation: orbling-q-dot var(--d) infinite both;
+}
+.orbling[data-act="stamp"] .orbling-q {
+  left: 0.295em;
+  top: -0.59em;
+  width: 0.47em;
+  height: 0.66em;
+  transform-origin: 50% 100%;
+  animation: orbling-fall var(--d) linear infinite both;
+}
+.orbling[data-act="stamp"][data-small] .orbling-q {
+  left: 0.22em;
+  top: -0.8em;
+  width: 0.62em;
+  height: 0.87em;
+}
+.orbling[data-act="stamp"] .orbling-q-hook {
+  stroke-dashoffset: 0;
+}
+.orbling[data-act="stamp"] .orbling-q-dot {
+  opacity: 1;
+}
+
+.orbling-bang {
+  left: 0.86em;
+  top: -0.36em;
+  width: 0.17em;
+  height: 0.42em;
+  fill: var(--blue-deep);
+  transform-origin: 50% 100%;
+}
+.orbling[data-act="surprise"] .orbling-bang {
+  animation: orbling-bang var(--d) infinite both;
+}
+
+.orbling-z {
+  --z: 0.42;
+  --zs: calc(0.8 + var(--i) * 0.22);
+  left: calc((0.68em + var(--i) * 0.06em) / var(--z));
+  top: calc(-0.02em / var(--z));
+  font:
+    800 calc(var(--z) * 1em) / 1 ui-rounded,
+    "SF Pro Rounded",
+    system-ui,
+    sans-serif;
+  color: var(--blue-deep);
+}
+.orbling[data-act="sleep"] .orbling-z {
+  animation: orbling-z var(--d) var(--ease) calc(var(--i) * 0.6s) infinite both;
+}
+
+.orbling-check {
+  left: 0.82em;
+  top: -0.28em;
+  width: 0.52em;
+  height: 0.52em;
+}
+.orbling-check path {
+  fill: none;
+  stroke: var(--blue-deep);
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.orbling[data-act="tick"] .orbling-check {
+  animation: orbling-check var(--d) linear infinite both;
+}
+.orbling[data-act="tick"] .orbling-check path {
+  animation: orbling-check-draw var(--d) linear infinite both;
+}
+
+.orbling[data-kind="snowball"] .orbling-check {
+  margin: 0.16em 0 0 0.12em;
+}
+.orbling[data-kind="snowball"][data-act="wonder"] .orbling-q {
+  margin: -0.1em 0 0 0.14em;
+}
+.orbling[data-kind="snowball"][data-act="stamp"] .orbling-q {
+  margin-top: -0.05em;
+}
+.orbling[data-small] .orbling-check {
+  left: 0.7em;
+  top: -0.42em;
+  width: 0.44em;
+  height: 0.44em;
+  margin: 0;
+}
+
+.orbling-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.orbling-label {
+  mask-image: linear-gradient(90deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%);
+  mask-size: 300% 100%;
+  animation: orbling-shimmer 2.4s steps(58) infinite;
+}
+.orbling-status:has(> :is([data-act="idle"], [data-act="shake"])) .orbling-label {
+  mask: none;
+  animation: none;
+}
+
+.orbling[data-away] *,
+.orbling[data-away] + .orbling-label {
+  animation-play-state: paused !important;
+}
+
+@keyframes orbling-clock {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes orbling-shimmer {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+@keyframes orbling-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: var(--peak, 0.6);
+  }
+}
+@keyframes orbling-moon {
+  0% {
+    scale: 0;
+  }
+  10%,
+  86% {
+    scale: 1;
+    animation-timing-function: var(--out);
+  }
+  95%,
+  100% {
+    scale: 0;
+  }
+}
+@keyframes orbling-orbit {
+  0.00% {
+    translate: 0.66em -0.233em;
+    z-index: 2;
+  }
+  4.17% {
+    translate: 0.655em -0.177em;
+    z-index: 2;
+  }
+  8.33% {
+    translate: 0.605em -0.108em;
+    z-index: 2;
+  }
+  12.50% {
+    translate: 0.514em -0.032em;
+    z-index: 2;
+  }
+  16.67% {
+    translate: 0.388em 0.047em;
+    z-index: 2;
+  }
+  20.83% {
+    translate: 0.235em 0.122em;
+    z-index: 2;
+  }
+  25.00% {
+    translate: 0.067em 0.189em;
+    z-index: 2;
+  }
+  29.17% {
+    translate: -0.106em 0.243em;
+    z-index: 2;
+  }
+  33.33% {
+    translate: -0.272em 0.28em;
+    z-index: 2;
+  }
+  37.50% {
+    translate: -0.419em 0.298em;
+    z-index: 2;
+  }
+  41.67% {
+    translate: -0.538em 0.296em;
+    z-index: 2;
+  }
+  45.83% {
+    translate: -0.62em 0.274em;
+    z-index: 2;
+  }
+  50.00% {
+    translate: -0.66em 0.233em;
+    z-index: 2;
+  }
+  54.17% {
+    translate: -0.655em 0.177em;
+    z-index: 0;
+  }
+  58.33% {
+    translate: -0.605em 0.108em;
+    z-index: 0;
+  }
+  62.50% {
+    translate: -0.514em 0.032em;
+    z-index: 0;
+  }
+  66.67% {
+    translate: -0.388em -0.047em;
+    z-index: 0;
+  }
+  70.83% {
+    translate: -0.235em -0.122em;
+    z-index: 0;
+  }
+  75.00% {
+    translate: -0.067em -0.189em;
+    z-index: 0;
+  }
+  79.17% {
+    translate: 0.106em -0.243em;
+    z-index: 0;
+  }
+  83.33% {
+    translate: 0.272em -0.28em;
+    z-index: 0;
+  }
+  87.50% {
+    translate: 0.419em -0.298em;
+    z-index: 0;
+  }
+  91.67% {
+    translate: 0.538em -0.296em;
+    z-index: 0;
+  }
+  95.83% {
+    translate: 0.62em -0.274em;
+    z-index: 0;
+  }
+  100.00% {
+    translate: 0.66em -0.233em;
+    z-index: 0;
+  }
+}
+@keyframes orbling-draw {
+  0%,
+  14% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: var(--in);
+  }
+  32%,
+  76% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation-timing-function: var(--out);
+  }
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+@keyframes orbling-q-dot {
+  0%,
+  30% {
+    opacity: 0;
+    scale: 1.6;
+    animation-timing-function: var(--in);
+  }
+  38%,
+  76% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: var(--out);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+@keyframes orbling-bang {
+  0%,
+  20% {
+    opacity: 0;
+    scale: 0.4;
+    animation-timing-function: var(--in);
+  }
+  30%,
+  72% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+    animation-timing-function: var(--out);
+  }
+  84%,
+  100% {
+    opacity: 0;
+    scale: 0.8;
+    rotate: 8deg;
+  }
+}
+@keyframes orbling-z {
+  0%,
+  22% {
+    opacity: 0;
+    translate: 0 0;
+    scale: calc(var(--zs) * 0.6);
+  }
+  32% {
+    opacity: 1;
+  }
+  64%,
+  100% {
+    opacity: 0;
+    translate: calc(0.34em / var(--z)) calc(-0.62em / var(--z));
+    scale: var(--zs);
+  }
+}
+@keyframes orbling-check {
+  0%,
+  22% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  36% {
+    opacity: 1;
+    scale: 1.16;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  48%,
+  78% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    scale: 0.86;
+    translate: 0 -0.12em;
+  }
+}
+@keyframes orbling-check-draw {
+  0%,
+  20% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+  }
+  21% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  42%,
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+  }
+}
+@keyframes orbling-fall {
+  0.00% {
+    opacity: 0;
+    translate: 0em -0.5em;
+    rotate: -9deg;
+    scale: 1 1;
+  }
+  15.08% {
+    opacity: 0;
+    translate: 0em -0.5em;
+    rotate: -9deg;
+    scale: 1 1;
+  }
+  15.87% {
+    opacity: 0.15;
+    translate: 0em -0.498em;
+    rotate: -8.7deg;
+    scale: 0.998 1.003;
+  }
+  16.67% {
+    opacity: 0.45;
+    translate: 0em -0.488em;
+    rotate: -8deg;
+    scale: 0.994 1.009;
+  }
+  17.46% {
+    opacity: 0.75;
+    translate: 0em -0.466em;
+    rotate: -7.3deg;
+    scale: 0.991 1.015;
+  }
+  18.25% {
+    opacity: 1;
+    translate: 0em -0.435em;
+    rotate: -6.7deg;
+    scale: 0.987 1.021;
+  }
+  19.05% {
+    opacity: 1;
+    translate: 0em -0.394em;
+    rotate: -6deg;
+    scale: 0.983 1.028;
+  }
+  19.84% {
+    opacity: 1;
+    translate: 0em -0.342em;
+    rotate: -5.3deg;
+    scale: 0.98 1.034;
+  }
+  20.63% {
+    opacity: 1;
+    translate: 0em -0.28em;
+    rotate: -4.7deg;
+    scale: 0.976 1.04;
+  }
+  21.43% {
+    opacity: 1;
+    translate: 0em -0.208em;
+    rotate: -4deg;
+    scale: 0.972 1.046;
+  }
+  22.22% {
+    opacity: 1;
+    translate: 0em -0.125em;
+    rotate: -3.3deg;
+    scale: 0.969 1.052;
+  }
+  23.02% {
+    opacity: 1;
+    translate: 0em -0.033em;
+    rotate: -2.7deg;
+    scale: 0.965 1.058;
+  }
+  23.81% {
+    opacity: 1;
+    translate: 0em -0.015em;
+    rotate: -3deg;
+    scale: 1.053 0.93;
+  }
+  24.60% {
+    opacity: 1;
+    translate: 0em -0.03em;
+    rotate: -3.8deg;
+    scale: 1.052 0.93;
+  }
+  25.40% {
+    opacity: 1;
+    translate: 0em -0.035em;
+    rotate: -4.7deg;
+    scale: 1.019 0.975;
+  }
+  26.19% {
+    opacity: 1;
+    translate: 0em -0.029em;
+    rotate: -5.6deg;
+    scale: 0.99 1.014;
+  }
+  26.98% {
+    opacity: 1;
+    translate: 0em -0.014em;
+    rotate: -6.4deg;
+    scale: 0.98 1.029;
+  }
+  27.78% {
+    opacity: 1;
+    translate: 0em 0.012em;
+    rotate: -7.3deg;
+    scale: 0.982 1.027;
+  }
+  28.57% {
+    opacity: 1;
+    translate: 0em 0.048em;
+    rotate: -8.2deg;
+    scale: 0.985 1.025;
+  }
+  29.37% {
+    opacity: 1;
+    translate: 0em 0.046em;
+    rotate: -8deg;
+    scale: 1.024 0.968;
+  }
+  30.16% {
+    opacity: 1;
+    translate: 0em 0.019em;
+    rotate: -7deg;
+    scale: 1.017 0.978;
+  }
+  30.95% {
+    opacity: 1;
+    translate: 0em 0.007em;
+    rotate: -4.7deg;
+    scale: 1.003 0.996;
+  }
+  31.75% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: -1.6deg;
+    scale: 0.996 1.006;
+  }
+  32.54% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 1.8deg;
+    scale: 0.995 1.006;
+  }
+  33.33% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.1deg;
+    scale: 0.998 1.002;
+  }
+  34.13% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 7.8deg;
+    scale: 1.001 0.999;
+  }
+  34.92% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 9.7deg;
+    scale: 1.001 0.999;
+  }
+  35.71% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 10.8deg;
+    scale: 1.001 0.999;
+  }
+  36.51% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 11deg;
+    scale: 1 1;
+  }
+  37.30% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 10.4deg;
+    scale: 1 1;
+  }
+  38.10% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 9.2deg;
+    scale: 1 1;
+  }
+  38.89% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 7.7deg;
+    scale: 1 1;
+  }
+  39.68% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 6.2deg;
+    scale: 1 1;
+  }
+  40.48% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.7deg;
+    scale: 1 1;
+  }
+  41.27% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 3.5deg;
+    scale: 1 1;
+  }
+  42.06% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 2.7deg;
+    scale: 1 1;
+  }
+  42.86% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 2.3deg;
+    scale: 1 1;
+  }
+  43.65% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 2.3deg;
+    scale: 1 1;
+  }
+  44.44% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 2.6deg;
+    scale: 1 1;
+  }
+  45.24% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 3.2deg;
+    scale: 1 1;
+  }
+  46.03% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 3.9deg;
+    scale: 1 1;
+  }
+  46.83% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.6deg;
+    scale: 1 1;
+  }
+  47.62% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.3deg;
+    scale: 1 1;
+  }
+  48.41% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.8deg;
+    scale: 1 1;
+  }
+  49.21% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 6.1deg;
+    scale: 1 1;
+  }
+  50.00% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 6.3deg;
+    scale: 1 1;
+  }
+  50.79% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 6.2deg;
+    scale: 1 1;
+  }
+  51.59% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 6.1deg;
+    scale: 1 1;
+  }
+  52.38% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.8deg;
+    scale: 1 1;
+  }
+  53.17% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.5deg;
+    scale: 1 1;
+  }
+  53.97% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.1deg;
+    scale: 1 1;
+  }
+  54.76% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.8deg;
+    scale: 1 1;
+  }
+  55.56% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.6deg;
+    scale: 1 1;
+  }
+  56.35% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.5deg;
+    scale: 1 1;
+  }
+  57.14% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.4deg;
+    scale: 1 1;
+  }
+  57.94% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.4deg;
+    scale: 1 1;
+  }
+  58.73% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.5deg;
+    scale: 1 1;
+  }
+  59.52% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.7deg;
+    scale: 1 1;
+  }
+  60.32% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 4.8deg;
+    scale: 1 1;
+  }
+  61.11% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5deg;
+    scale: 1 1;
+  }
+  61.90% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.1deg;
+    scale: 1 1;
+  }
+  62.70% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.2deg;
+    scale: 1 1;
+  }
+  63.49% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.3deg;
+    scale: 1 1;
+  }
+  64.29% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.6deg;
+    scale: 1 1;
+  }
+  65.08% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 5.9deg;
+    scale: 1 1;
+  }
+  65.87% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 6.4deg;
+    scale: 1 1;
+  }
+  66.67% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 7.1deg;
+    scale: 1 1;
+  }
+  67.46% {
+    opacity: 1;
+    translate: 0em 0em;
+    rotate: 7.8deg;
+    scale: 1 1;
+  }
+  68.25% {
+    opacity: 1;
+    translate: 0.001em 0em;
+    rotate: 8.7deg;
+    scale: 1 1;
+  }
+  69.05% {
+    opacity: 1;
+    translate: 0.002em 0em;
+    rotate: 9.8deg;
+    scale: 1 1;
+  }
+  69.84% {
+    opacity: 1;
+    translate: 0.004em 0.001em;
+    rotate: 11.1deg;
+    scale: 1 1;
+  }
+  70.63% {
+    opacity: 1;
+    translate: 0.007em 0.001em;
+    rotate: 12.5deg;
+    scale: 1 1;
+  }
+  71.43% {
+    opacity: 1;
+    translate: 0.011em 0.002em;
+    rotate: 14.1deg;
+    scale: 1 1;
+  }
+  72.22% {
+    opacity: 1;
+    translate: 0.017em 0.004em;
+    rotate: 15.9deg;
+    scale: 1 1;
+  }
+  73.02% {
+    opacity: 1;
+    translate: 0.023em 0.006em;
+    rotate: 18deg;
+    scale: 1 1;
+  }
+  73.81% {
+    opacity: 1;
+    translate: 0.031em 0.009em;
+    rotate: 20.3deg;
+    scale: 1 1;
+  }
+  74.60% {
+    opacity: 1;
+    translate: 0.04em 0.014em;
+    rotate: 22.8deg;
+    scale: 1 1;
+  }
+  75.40% {
+    opacity: 1;
+    translate: 0.051em 0.02em;
+    rotate: 25.7deg;
+    scale: 1 1;
+  }
+  76.19% {
+    opacity: 1;
+    translate: 0.064em 0.027em;
+    rotate: 28.9deg;
+    scale: 1 1;
+  }
+  76.98% {
+    opacity: 1;
+    translate: 0.08em 0.037em;
+    rotate: 32.4deg;
+    scale: 1 1;
+  }
+  77.78% {
+    opacity: 1;
+    translate: 0.099em 0.05em;
+    rotate: 36.3deg;
+    scale: 1 1;
+  }
+  78.57% {
+    opacity: 1;
+    translate: 0.12em 0.067em;
+    rotate: 40.6deg;
+    scale: 1 1;
+  }
+  79.37% {
+    opacity: 1;
+    translate: 0.146em 0.087em;
+    rotate: 45.4deg;
+    scale: 1 1;
+  }
+  80.16% {
+    opacity: 1;
+    translate: 0.175em 0.113em;
+    rotate: 51.3deg;
+    scale: 1 1;
+  }
+  80.95% {
+    opacity: 1;
+    translate: 0.177em 0.107em;
+    rotate: 56.8deg;
+    scale: 1 1;
+  }
+  81.75% {
+    opacity: 1;
+    translate: 0.181em 0.107em;
+    rotate: 62.3deg;
+    scale: 1 1;
+  }
+  82.54% {
+    opacity: 1;
+    translate: 0.188em 0.111em;
+    rotate: 67.8deg;
+    scale: 1 1;
+  }
+  83.33% {
+    opacity: 1;
+    translate: 0.198em 0.12em;
+    rotate: 73.2deg;
+    scale: 1 1;
+  }
+  84.13% {
+    opacity: 1;
+    translate: 0.21em 0.135em;
+    rotate: 78.7deg;
+    scale: 1 1;
+  }
+  84.92% {
+    opacity: 1;
+    translate: 0.226em 0.156em;
+    rotate: 84.2deg;
+    scale: 1 1;
+  }
+  85.71% {
+    opacity: 0.95;
+    translate: 0.245em 0.183em;
+    rotate: 89.7deg;
+    scale: 1 1;
+  }
+  86.51% {
+    opacity: 0.8;
+    translate: 0.267em 0.215em;
+    rotate: 95.1deg;
+    scale: 1 1;
+  }
+  87.30% {
+    opacity: 0.62;
+    translate: 0.292em 0.255em;
+    rotate: 100.6deg;
+    scale: 1 1;
+  }
+  88.10% {
+    opacity: 0.44;
+    translate: 0.321em 0.301em;
+    rotate: 106.1deg;
+    scale: 1 1;
+  }
+  88.89% {
+    opacity: 0.24;
+    translate: 0.352em 0.355em;
+    rotate: 111.6deg;
+    scale: 1 1;
+  }
+  89.68% {
+    opacity: 0.02;
+    translate: 0.386em 0.416em;
+    rotate: 117.1deg;
+    scale: 1 1;
+  }
+  90.48% {
+    opacity: 0;
+    translate: 0.423em 0.485em;
+    rotate: 122.5deg;
+    scale: 1 1;
+  }
+  91.27% {
+    opacity: 0;
+    translate: 0.462em 0.562em;
+    rotate: 128deg;
+    scale: 1 1;
+  }
+  92.06% {
+    opacity: 0;
+    translate: 0.504em 0.647em;
+    rotate: 133.5deg;
+    scale: 1 1;
+  }
+  92.86% {
+    opacity: 0;
+    translate: 0.548em 0.741em;
+    rotate: 139deg;
+    scale: 1 1;
+  }
+  93.65% {
+    opacity: 0;
+    translate: 0.594em 0.843em;
+    rotate: 144.4deg;
+    scale: 1 1;
+  }
+  94.44% {
+    opacity: 0;
+    translate: 0.642em 0.954em;
+    rotate: 149.9deg;
+    scale: 1 1;
+  }
+  95.24% {
+    opacity: 0;
+    translate: 0.692em 1.074em;
+    rotate: 155.4deg;
+    scale: 1 1;
+  }
+  96.03% {
+    opacity: 0;
+    translate: 0.742em 1.204em;
+    rotate: 160.9deg;
+    scale: 1 1;
+  }
+  96.83% {
+    opacity: 0;
+    translate: 0.794em 1.342em;
+    rotate: 166.3deg;
+    scale: 1 1;
+  }
+  97.62% {
+    opacity: 0;
+    translate: 0.847em 1.49em;
+    rotate: 171.8deg;
+    scale: 1 1;
+  }
+  98.41% {
+    opacity: 0;
+    translate: 0.9em 1.648em;
+    rotate: 177.3deg;
+    scale: 1 1;
+  }
+  99.21% {
+    opacity: 0;
+    translate: 0.953em 1.814em;
+    rotate: 182.8deg;
+    scale: 1 1;
+  }
+  100.00% {
+    opacity: 0;
+    translate: 1.006em 1.991em;
+    rotate: 188.2deg;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbling *,
+  .orbling-label {
+    animation: none !important;
+  }
+  .orbling-label {
+    mask: none;
+  }
+}

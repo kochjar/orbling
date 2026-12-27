@@ -1,0 +1,65 @@
+# orbling
+
+> Free animated avatars and mascots for AI assistants, for React. An orbling shows what the assistant is doing: thinking, reading, typing, working, asking, waiting, error and more. There are 15 kinds, most of them as a round one and a cube, and every one can be recolored. WebGL 2, one shared canvas for all of them on the page.
+
+Look at them and pick one: https://orbling.vercel.app
+
+## Install
+
+With shadcn, for projects that have a components.json (if it says "tsx": false, use the other way). It copies the source to components/orbling and installs its one dependency, @paper-design/shaders:
+
+npx shadcn@latest add https://orbling.vercel.app/r/orbling.json --yes
+
+Without shadcn, run this from the app's folder. Change src/components/orbling if components live somewhere else:
+
+node --input-type=module -e 'import { mkdir, writeFile } from "node:fs/promises"; import { dirname } from "node:path"; const { files } = await (await fetch("https://orbling.vercel.app/r/orbling.json")).json(); for (const { target, content } of files) { const file = target.replace("components/orbling", "src/components/orbling"); await mkdir(dirname(file), { recursive: true }); await writeFile(file, content); }'
+
+Then add the dependency @paper-design/shaders@^0.0.82 with the project's own package manager.
+
+Only if the user asks for vgpu or WebGPU, use https://orbling.vercel.app/r/orbling-vgpu.json instead. It looks the same, draws with vgpu and falls back to WebGL 2 where WebGPU is missing. It also needs vgpu@^0.7.1 and @webgpu/types, about 100 MB installed.
+
+## Use
+
+import { Orbling, OrblingStatus } from "@/components/orbling";
+
+<Orbling kind="ice" mood="thinking" size={24} />
+<OrblingStatus kind="ice" mood="working" />
+
+Use the import path the project uses for its components. The component imports its own stylesheet, works with server rendering and needs React 18 or newer.
+
+## Orbling props
+
+- kind: "clay" | "glow" | "flat" | "nova" | "chrome" | "cloud" | "plush" | "jelly" | "ice" | "ghost" | "bubble" | "yarn" | "pixel" | "pixel-flat" | "snowball". Defaults to "clay".
+- shape: "round", "cube" or "pyramid". Defaults to "round". Cloud, ghost and snowball are always round, and the pixel ones have no pyramid.
+- mood: what the assistant is doing, see below. Defaults to "idle".
+- size: diameter in px. Defaults to 72. Works down to 14.
+- hue: degrees round the color wheel, 0 to 360. 0 is the original blue.
+- saturation: 0 is grey, 1 is the original, 1.4 is the most.
+- theme: "auto" | "light" | "dark", the background it sits on. Auto follows a dark or light class, data-theme or color-scheme on the html element. Set it when an orbling sits on a dark panel in a light page.
+- label: accessible name. Without it the orbling is decoration and screen readers skip it.
+- className: extra class on the root element.
+
+The orbling fills size by size px. Effects such as the question mark reach outside that box, so leave some room above it and don't clip it.
+
+## OrblingStatus props
+
+A status line: a small orbling with a shimmering label beside it. Takes the same props, with size 16 by default. label replaces the text, which otherwise follows the mood ("Thinking…", "Working…").
+
+## Moods
+
+- thinking: the assistant is working out an answer.
+- reading: it is reading pages, files or results.
+- typing: it is writing the reply.
+- working: a tool or task is running. It turns into a gear.
+- checking: it is going through a list, one tick at a time.
+- spinning, twirling, rolling: a spin, a double spin and a roll, for longer waits.
+- asking: it is asking the user a question.
+- waiting: the question is up and it waits for the answer.
+- surprised: a reaction, for example when it found something.
+- error: something failed.
+- watching: its eyes follow the pointer.
+- idle, sleepy: done or resting, and away.
+
+## License
+
+MIT with the Commons Clause, Copyright 2026 Tim Kochjar. Free to use and change, also at work and in products you charge for. Not to be sold itself, for example as an avatar pack, a template or a paid component. Keep the LICENSE file that is installed with the code.

@@ -1,0 +1,67 @@
+{
+  "name": "orbling",
+  "version": "0.2.0",
+  "description": "Animated avatars for AI assistants, for React.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/orbling.js",
+  "module": "./dist/orbling.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/orbling.js"
+    },
+    "./style.css": "./dist/orbling.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode lib && tsc -p tsconfig.lib.json",
+    "build:demo": "node scripts/registry.mjs && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "registry": "node scripts/registry.mjs",
+    "shaders": "node scripts/shaders.mjs"
+  },
+  "keywords": [
+    "react",
+    "ai",
+    "avatar",
+    "mascot",
+    "chatbot",
+    "assistant",
+    "orb",
+    "animation",
+    "webgl",
+    "loader"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@paper-design/shaders": "^0.0.82"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vgpu/wgsl": "0.7.1",
+    "@vitejs/plugin-react": "^6.1.2",
+    "@webgpu/types": "^0.1.74",
+    "lucide-react": "^1.61.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vgpu": "0.7.1",
+    "vite": "^8.3.5",
+    "web-naga": "1.0.1"
+  }
+}

@@ -1,0 +1,781 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "orbling",
+  "homepage": "https://orbling.vercel.app",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "orbling",
+      "type": "registry:item",
+      "title": "Orbling",
+      "description": "Animated avatars for AI assistants that show what the assistant is doing: thinking, reading, typing, working, asking and more.",
+      "meta": {
+        "license": "MIT with Commons Clause"
+      },
+      "dependencies": [
+        "@paper-design/shaders@^0.0.82"
+      ],
+      "docs": "Import from \"@/components/orbling\". <Orbling kind=\"clay\" mood=\"thinking\" /> or <OrblingStatus mood=\"working\" />. Docs: https://orbling.vercel.app/llms.txt",
+      "files": [
+        {
+          "path": "registry/orbling/effects.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/effects.tsx"
+        },
+        {
+          "path": "registry/orbling/engine/actor.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/actor.ts"
+        },
+        {
+          "path": "registry/orbling/engine/board.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/board.ts"
+        },
+        {
+          "path": "registry/orbling/engine/clay.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/clay.ts"
+        },
+        {
+          "path": "registry/orbling/engine/cloth.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/cloth.ts"
+        },
+        {
+          "path": "registry/orbling/engine/cogs.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/cogs.ts"
+        },
+        {
+          "path": "registry/orbling/engine/dots.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/dots.ts"
+        },
+        {
+          "path": "registry/orbling/engine/figure.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/figure.ts"
+        },
+        {
+          "path": "registry/orbling/engine/frames.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/frames.ts"
+        },
+        {
+          "path": "registry/orbling/engine/glow-body.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/glow-body.ts"
+        },
+        {
+          "path": "registry/orbling/engine/glow-heat.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/glow-heat.ts"
+        },
+        {
+          "path": "registry/orbling/engine/lobes.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/lobes.ts"
+        },
+        {
+          "path": "registry/orbling/engine/math.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/math.ts"
+        },
+        {
+          "path": "registry/orbling/engine/meshes.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/meshes.ts"
+        },
+        {
+          "path": "registry/orbling/engine/open.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/open.ts"
+        },
+        {
+          "path": "registry/orbling/engine/painter.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/painter.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pixel-flat.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pixel-flat.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pixel.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pixel.ts"
+        },
+        {
+          "path": "registry/orbling/engine/player.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/player.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pointer.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pointer.ts"
+        },
+        {
+          "path": "registry/orbling/engine/poses.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/poses.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pupils.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pupils.ts"
+        },
+        {
+          "path": "registry/orbling/engine/puppet.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/puppet.ts"
+        },
+        {
+          "path": "registry/orbling/engine/reach.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/reach.ts"
+        },
+        {
+          "path": "registry/orbling/engine/spinner.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/spinner.ts"
+        },
+        {
+          "path": "registry/orbling/engine/spring.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/spring.ts"
+        },
+        {
+          "path": "registry/orbling/engine/stage.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/stage.ts"
+        },
+        {
+          "path": "registry/orbling/engine/stamp.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/stamp.ts"
+        },
+        {
+          "path": "registry/orbling/engine/tint.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/tint.ts"
+        },
+        {
+          "path": "registry/orbling/engine/values.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/values.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/bubble.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/bubble.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/chrome.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/chrome.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/clay.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/clay.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/cloud.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/cloud.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/finish.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/finish.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/flat.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/flat.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/ghost.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/ghost.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/glow.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/glow.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/googly.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/googly.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/hair.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/hair.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/ice.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/ice.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/index.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/index.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/jelly.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/jelly.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/nova.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/nova.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/plush.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/plush.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/snowball.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/snowball.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/yarn.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/yarn.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/pack.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/pack.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/painter.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/painter.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/program.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/program.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/resources.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/resources.ts"
+        },
+        {
+          "path": "registry/orbling/engine/whip.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/whip.ts"
+        },
+        {
+          "path": "registry/orbling/glow.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/glow.tsx"
+        },
+        {
+          "path": "registry/orbling/index.ts",
+          "type": "registry:file",
+          "target": "components/orbling/index.ts"
+        },
+        {
+          "path": "registry/orbling/kinds.ts",
+          "type": "registry:file",
+          "target": "components/orbling/kinds.ts"
+        },
+        {
+          "path": "registry/orbling/moods.ts",
+          "type": "registry:file",
+          "target": "components/orbling/moods.ts"
+        },
+        {
+          "path": "registry/orbling/orbling.css",
+          "type": "registry:file",
+          "target": "components/orbling/orbling.css"
+        },
+        {
+          "path": "registry/orbling/orbling.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/orbling.tsx"
+        },
+        {
+          "path": "registry/orbling/palette.ts",
+          "type": "registry:file",
+          "target": "components/orbling/palette.ts"
+        },
+        {
+          "path": "registry/orbling/status.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/status.tsx"
+        },
+        {
+          "path": "registry/orbling/use-act.ts",
+          "type": "registry:file",
+          "target": "components/orbling/use-act.ts"
+        },
+        {
+          "path": "registry/orbling/use-dark.ts",
+          "type": "registry:file",
+          "target": "components/orbling/use-dark.ts"
+        },
+        {
+          "path": "registry/orbling/use-puppet.ts",
+          "type": "registry:file",
+          "target": "components/orbling/use-puppet.ts"
+        },
+        {
+          "path": "registry/orbling/LICENSE",
+          "type": "registry:file",
+          "target": "components/orbling/LICENSE"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "orbling-vgpu",
+      "type": "registry:item",
+      "title": "Orbling on vgpu",
+      "description": "Animated avatars for AI assistants that show what the assistant is doing: thinking, reading, typing, working, asking and more. Draws with vgpu on WebGPU, and with WebGL 2 where that is missing.",
+      "meta": {
+        "license": "MIT with Commons Clause"
+      },
+      "dependencies": [
+        "@paper-design/shaders@^0.0.82",
+        "vgpu@^0.7.1",
+        "@webgpu/types"
+      ],
+      "docs": "Import from \"@/components/orbling\". <Orbling kind=\"clay\" mood=\"thinking\" /> or <OrblingStatus mood=\"working\" />. Docs: https://orbling.vercel.app/llms.txt",
+      "files": [
+        {
+          "path": "registry/orbling/effects.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/effects.tsx"
+        },
+        {
+          "path": "registry/orbling/engine/actor.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/actor.ts"
+        },
+        {
+          "path": "registry/orbling/engine/board.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/board.ts"
+        },
+        {
+          "path": "registry/orbling/engine/clay.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/clay.ts"
+        },
+        {
+          "path": "registry/orbling/engine/cloth.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/cloth.ts"
+        },
+        {
+          "path": "registry/orbling/engine/cogs.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/cogs.ts"
+        },
+        {
+          "path": "registry/orbling/engine/dots.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/dots.ts"
+        },
+        {
+          "path": "registry/orbling/engine/figure.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/figure.ts"
+        },
+        {
+          "path": "registry/orbling/engine/frames.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/frames.ts"
+        },
+        {
+          "path": "registry/orbling/engine/glow-body.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/glow-body.ts"
+        },
+        {
+          "path": "registry/orbling/engine/glow-heat.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/glow-heat.ts"
+        },
+        {
+          "path": "registry/orbling/engine/lobes.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/lobes.ts"
+        },
+        {
+          "path": "registry/orbling/engine/math.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/math.ts"
+        },
+        {
+          "path": "registry/orbling/engine/meshes.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/meshes.ts"
+        },
+        {
+          "path": "registry/orbling/engine/painter.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/painter.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pixel-flat.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pixel-flat.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pixel.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pixel.ts"
+        },
+        {
+          "path": "registry/orbling/engine/player.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/player.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pointer.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pointer.ts"
+        },
+        {
+          "path": "registry/orbling/engine/poses.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/poses.ts"
+        },
+        {
+          "path": "registry/orbling/engine/pupils.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/pupils.ts"
+        },
+        {
+          "path": "registry/orbling/engine/puppet.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/puppet.ts"
+        },
+        {
+          "path": "registry/orbling/engine/reach.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/reach.ts"
+        },
+        {
+          "path": "registry/orbling/engine/spinner.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/spinner.ts"
+        },
+        {
+          "path": "registry/orbling/engine/spring.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/spring.ts"
+        },
+        {
+          "path": "registry/orbling/engine/stage.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/stage.ts"
+        },
+        {
+          "path": "registry/orbling/engine/stamp.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/stamp.ts"
+        },
+        {
+          "path": "registry/orbling/engine/tint.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/tint.ts"
+        },
+        {
+          "path": "registry/orbling/engine/values.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/values.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/bubble.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/bubble.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/chrome.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/chrome.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/clay.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/clay.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/cloud.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/cloud.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/finish.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/finish.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/flat.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/flat.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/ghost.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/ghost.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/glow.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/glow.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/googly.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/googly.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/hair.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/hair.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/ice.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/ice.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/index.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/index.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/jelly.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/jelly.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/nova.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/nova.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/plush.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/plush.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/snowball.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/snowball.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/generated/yarn.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/generated/yarn.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/materials.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/materials.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/open.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/open.ts"
+        },
+        {
+          "path": "registry/orbling/engine/vgpu/painter.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/vgpu/painter.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/bubble.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/bubble.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/chrome.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/chrome.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/clay.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/clay.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/cloud.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/cloud.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/finish.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/finish.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/flat.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/flat.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/ghost.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/ghost.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/glow.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/glow.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/googly.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/googly.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/hair.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/hair.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/ice.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/ice.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/index.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/index.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/jelly.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/jelly.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/nova.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/nova.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/plush.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/plush.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/snowball.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/snowball.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/generated/yarn.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/generated/yarn.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/pack.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/pack.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/painter.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/painter.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/program.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/program.ts"
+        },
+        {
+          "path": "registry/orbling/engine/webgl/resources.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/webgl/resources.ts"
+        },
+        {
+          "path": "registry/orbling/engine/whip.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/whip.ts"
+        },
+        {
+          "path": "registry/orbling/glow.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/glow.tsx"
+        },
+        {
+          "path": "registry/orbling/index.ts",
+          "type": "registry:file",
+          "target": "components/orbling/index.ts"
+        },
+        {
+          "path": "registry/orbling/kinds.ts",
+          "type": "registry:file",
+          "target": "components/orbling/kinds.ts"
+        },
+        {
+          "path": "registry/orbling/moods.ts",
+          "type": "registry:file",
+          "target": "components/orbling/moods.ts"
+        },
+        {
+          "path": "registry/orbling/orbling.css",
+          "type": "registry:file",
+          "target": "components/orbling/orbling.css"
+        },
+        {
+          "path": "registry/orbling/orbling.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/orbling.tsx"
+        },
+        {
+          "path": "registry/orbling/palette.ts",
+          "type": "registry:file",
+          "target": "components/orbling/palette.ts"
+        },
+        {
+          "path": "registry/orbling/status.tsx",
+          "type": "registry:file",
+          "target": "components/orbling/status.tsx"
+        },
+        {
+          "path": "registry/orbling/use-act.ts",
+          "type": "registry:file",
+          "target": "components/orbling/use-act.ts"
+        },
+        {
+          "path": "registry/orbling/use-dark.ts",
+          "type": "registry:file",
+          "target": "components/orbling/use-dark.ts"
+        },
+        {
+          "path": "registry/orbling/use-puppet.ts",
+          "type": "registry:file",
+          "target": "components/orbling/use-puppet.ts"
+        },
+        {
+          "path": "registry/orbling/engine/open.ts",
+          "type": "registry:file",
+          "target": "components/orbling/engine/open.ts"
+        },
+        {
+          "path": "registry/orbling/LICENSE",
+          "type": "registry:file",
+          "target": "components/orbling/LICENSE"
+        }
+      ]
+    }
+  ]
+}

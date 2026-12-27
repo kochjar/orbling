@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/glow-cube-small-eyes-icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/glow-cube-small-eyes-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono&display=swap" rel="stylesheet" />
+    <link rel="canonical" href="https://orbling.vercel.app/" />
+    <title>Animated AI avatars, loaders and mascots for React | orbling</title>
+    <meta name="description" content="Free animated avatars for AI agents and chatbots. 15 characters for React that show when your agent is thinking, typing or working. Also works as a loader." />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="orbling" />
+    <meta property="og:url" content="https://orbling.vercel.app/" />
+    <meta property="og:title" content="orbling: animated avatars for your AI agents" />
+    <meta property="og:description" content="15 free characters for React that show what your agent is doing. Use them as an avatar, a mascot or a loader." />
+    <meta property="og:image" content="https://orbling.vercel.app/mascots-for-your-agents.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="The words Mascots for your agents, with a clay, a plush and a bubble orbling as three of the letters" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://orbling.vercel.app/mascots-for-your-agents.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "orbling",
+            "url": "https://orbling.vercel.app/"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "orbling",
+            "description": "Free animated avatars for AI agents and chatbots. 15 characters for React that show when your agent is thinking, typing or working. Also works as a loader.",
+            "url": "https://orbling.vercel.app/",
+            "image": "https://orbling.vercel.app/mascots-for-your-agents.jpg",
+            "codeRepository": "https://github.com/kochjar/orbling",
+            "programmingLanguage": "TypeScript",
+            "runtimePlatform": "React",
+            "license": "https://github.com/kochjar/orbling/blob/main/LICENSE",
+            "isAccessibleForFree": true,
+            "author": {
+              "@type": "Person",
+              "name": "Tim Kochjar"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Tables",
+              "url": "https://www.tables.so"
+            }
+          }
+        ]
+      }
+    </script>
+    <script>
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const picked = [...document.querySelectorAll("[data-id]")].some(({ dataset }) => `#${dataset.id}` === location.hash);
+      if (picked || matchMedia("(max-width: 820px)").matches) document.getElementById("root").replaceChildren();
+    </script>
+    <script type="module" src="/src/demo/main.tsx"></script>
+  </body>
+</html>
